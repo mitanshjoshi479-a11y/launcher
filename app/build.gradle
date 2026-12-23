@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+base {
+    archivesName = 'launcher'
+}
+
+android {
+    namespace 'com.ios16.launcher'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.ios16.launcher'
+        minSdk 24
+        // 30 keeps Bluetooth toggling and full package visibility working on Android 11 (LineageOS 18.1)
+        targetSdk 30
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            debuggable false
+            // sideload-ready: signed with the auto-generated debug key so the APK installs directly
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
